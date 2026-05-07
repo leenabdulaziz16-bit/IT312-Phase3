@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Smart English Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-header">
+        <div class="header-left">
+            <img class="logo" src="images/logo.jpg" alt="Logo">
+            <h1>Smart English Academy</h1>
+        </div>
+        <div class="header-right">
+            Our mission is to provide interactive lessons, expert guidance to help students improve their English skills.
+        </div>
+    </div>
+
+    <div class="navbar">
+        <a href="home.html">Home</a>
+        <a href="course.html">Course Content</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="dashboard.html" style="font-weight: bold; color: #1f5aa6;">Dashboard</a>
+    </div>
+
+    <div class="breadcrumbs">
+        <a href="home.html">Home</a> &gt; <strong>Dashboard</strong>
+    </div>
+
+    <div style="width: 90%; margin: 20px auto;">
+        <p style="font-size: 22px;">👋 Welcome, <strong>Student name</strong></p>
+
+        <div style="display: flex; justify-content: center; gap: 40px; margin: 40px auto; flex-wrap: wrap;">
+            <a href="notes.html" style="text-decoration: none; color: inherit;">
+                <div style="width: 320px; height: 180px; background: white; border: 2px solid #888; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                    <h3 style="font-size: 24px;">📘 My notes</h3>
+                </div>
+            </a>
+            <a href="evalution.html" style="text-decoration: none; color: inherit;">
+                <div style="width: 320px; height: 180px; background: white; border: 2px solid #888; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                    <h3 style="font-size: 24px;">⭐ Evaluate Teachers</h3>
+                </div>
+            </a>
+        </div>
+
+        <div id="scoresContainer" class="quiz-section" style="background: white; border: 2px solid #aaa; padding: 20px;">
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© <span class="year">2026</span> Smart English Academy</p>
+        <p>Email: info@englishacademy.com | Phone: 05XXXXXXXXX</p>
+        <div class="social-links">Instagram | Twitter | WhatsApp</div>
+    </div>
+
+    <script>
+        const bestScores = JSON.parse(localStorage.getItem('quizBestScores')) || {};
+        
+        const lessonsMeta = {
+            lesson1: { name: '📘 Lesson 1: Grammar Basics', total: 3 },
+            lesson2: { name: '📘 Lesson 2: Vocabulary Builder', total: 3 },
+            lesson3: { name: '📖 Lesson 3: Reading Comprehension', total: 3 }
+        };
+
+        const container = document.getElementById('scoresContainer');
+        
+        const quizzesTaken = Object.keys(bestScores).filter(quizId => lessonsMeta[quizId]);
+        
+        if (quizzesTaken.length === 0) {
+            container.innerHTML = '<p style="text-align:center; font-size:18px;">📭 لا توجد نتائج بعد. قم بحل أول اختبار لعرض درجاتك.</p>';
+        } else {
+            let tableHTML = `
+                <h2 style="font-size: 28px;">📋 Quiz Scores</h2>
+                <table class="quiz-table" style="width:100%; border-collapse: collapse;">
+                    <thead>
+                        <tr><th>Lesson Name</th><th>Quiz Score</th></tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            for (let quizId of quizzesTaken) {
+                const lesson = lessonsMeta[quizId];
+                const score = bestScores[quizId];
+                const scoreDisplay = `<span class="score-pass">${score}/${lesson.total}</span>`;
+                tableHTML += `
+                    <tr>
+                        <td>${lesson.name}</td>
+                        <td>${scoreDisplay}</td>
+                    </tr>
+                `;
+            }
+            
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = tableHTML;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result | Smart English Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-header">
+        <div class="header-left">
+            <img class="logo" src="images/logo.jpg" alt="Smart English Academy Logo">
+            <h1>Smart English Academy</h1>
+        </div>
+        <div class="header-right">
+            Our mission is to provide interactive lessons, expert guidance to help students improve their English skills.
+        </div>
+    </div>
+
+    <div class="navbar">
+        <a href="home.html">Home</a>
+        <a href="course.html">Course Content</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="dashboard.html">Dashboard</a>
+    </div>
+
+    <div class="breadcrumbs">
+        <a href="home.html">Home</a> &gt;
+        <a href="course.html">Course Content</a> &gt;
+        <strong>Quiz Result</strong>
+    </div>
+
+    <div class="result-container">
+        <h2>📊 Your Result</h2>
+        <div class="result-circle">
+            <span class="score" id="scoreValue">--</span>
+            <span class="total" id="totalValue">/--</span>
+        </div>
+        <div class="result-message" id="messageDisplay"></div>
+        <div class="best-score" id="bestScoreDisplay"></div>
+        <div class="result-buttons">
+            <a href="javascript:history.back()" class="result-btn">📖 Review Answers</a>
+            <a href="course.html" class="result-btn">📚 Back To Course Content</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© <span class="year">2026</span> Smart English Academy</p>
+        <p>Email: <span class="email">info@englishacademy.com</span> | Phone: 05XXXXXXXXX</p>
+        <div class="social-links">Instagram | Twitter | WhatsApp</div>
+    </div>
+
+    <script>
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        let quizId = getQueryParam('quiz');      // مثال: lesson1, lesson2
+        let score = parseInt(getQueryParam('score'));
+        let total = parseInt(getQueryParam('total'));
+
+        // قيم افتراضية للعرض الأولي (تتغير حسب البيانات الواردة)
+        if (isNaN(score)) score = 8;
+        if (isNaN(total)) total = 10;
+        if (!quizId) quizId = 'lesson1';
+
+        // عرض الدرجة الحالية
+        document.getElementById('scoreValue').textContent = score;
+        document.getElementById('totalValue').textContent = `/${total}`;
+
+        // تخزين أفضل نتيجة في localStorage
+        let bestScores = JSON.parse(localStorage.getItem('quizBestScores')) || {};
+        let best = bestScores[quizId] || 0;
+        if (score > best) {
+            bestScores[quizId] = score;
+            localStorage.setItem('quizBestScores', JSON.stringify(bestScores));
+            best = score;
+        }
+        document.getElementById('bestScoreDisplay').innerHTML = `🏆 Best Score: ${best}/${total}`;
+
+        // رسالة تحفيزية حسب النسبة
+        const percentage = (score / total) * 100;
+        let message = '';
+        if (percentage >= 70) message = '🎉 Great Job! Keep Practicing 🎉';
+        else if (percentage >= 50) message = '📘 Good effort, but review the material!';
+        else message = '💪 You need more practice. Try again!';
+        document.getElementById('messageDisplay').textContent = message;
+    </script>
+</body>
+</html>

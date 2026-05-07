@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Vocabulary Builder | Smart English Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-container {
+            width: 90%;
+            margin: 20px auto;
+            background: white;
+            border: 2px solid #aaa;
+            padding: 25px;
+        }
+        .quiz-question {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .quiz-question p {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        .submit-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 32px;
+            background: white;
+            border: 2px solid #1f5aa6;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background: #1f5aa6;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-header">
+        <div class="header-left"><img class="logo" src="images/logo.jpg" alt="Logo"><h1>Smart English Academy</h1></div>
+        <div class="header-right">Our mission is to provide interactive lessons, expert guidance to help students improve their English skills.</div>
+    </div>
+    <div class="navbar">
+        <a href="home.html">Home</a>
+        <a href="course.html">Course Content</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="dashboard.html">Dashboard</a>
+    </div>
+    <div class="breadcrumbs">
+        <a href="home.html">Home</a> &gt;
+        <a href="course.html">Course Content</a> &gt;
+        <strong>Lesson 2 Quiz: Vocabulary Builder</strong>
+    </div>
+
+    <div class="quiz-container">
+        <h2>📝 Lesson 2: Vocabulary Builder</h2>
+        <form id="quizForm">
+            <div class="quiz-question">
+                <p>1. What is the synonym of "quick"?</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="slow"> slow</label>
+                    <label><input type="radio" name="q1" value="fast"> fast</label>
+                    <label><input type="radio" name="q1" value="lazy"> lazy</label>
+                    <label><input type="radio" name="q1" value="big"> big</label>
+                </div>
+            </div>
+            <div class="quiz-question">
+                <p>2. Which word means "to look at something for a long time"?</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="glance"> glance</label>
+                    <label><input type="radio" name="q2" value="stare"> stare</label>
+                    <label><input type="radio" name="q2" value="peek"> peek</label>
+                    <label><input type="radio" name="q2" value="ignore"> ignore</label>
+                </div>
+            </div>
+            <div class="quiz-question">
+                <p>3. Choose the correct meaning of "abundant":</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q3" value="scarce"> scarce</label>
+                    <label><input type="radio" name="q3" value="plentiful"> plentiful</label>
+                    <label><input type="radio" name="q3" value="empty"> empty</label>
+                    <label><input type="radio" name="q3" value="rare"> rare</label>
+                </div>
+            </div>
+            <button type="button" class="submit-btn" onclick="checkQuiz()">Submit Quiz</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        <p>© <span class="year">2026</span> Smart English Academy</p>
+        <p>Email: info@englishacademy.com | Phone: 05XXXXXXXXX</p>
+        <div class="social-links">Instagram | Twitter | WhatsApp</div>
+    </div>
+
+    <script>
+        function checkQuiz() {
+            const quizId = 'lesson2';
+            const total = 3;
+            const answers = { q1: "fast", q2: "stare", q3: "plentiful" };
+            
+            let allAnswered = true;
+            for (let i = 1; i <= total; i++) {
+                if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+                    allAnswered = false;
+                    break;
+                }
+            }
+            if (!allAnswered) {
+                alert("Please answer all before submit!");
+                return;
+            }
+
+            let score = 0;
+            for (let i = 1; i <= total; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && selected.value === answers[`q${i}`]) score++;
+            }
+
+            let bestScores = JSON.parse(localStorage.getItem('quizBestScores')) || {};
+            let currentBest = bestScores[quizId];
+            if (currentBest === undefined || score > currentBest) {
+                bestScores[quizId] = score;
+                localStorage.setItem('quizBestScores', JSON.stringify(bestScores));
+            }
+
+            window.location.href = `result.html?quiz=${quizId}&score=${score}&total=${total}`;
+        }
+    </script>
+</body>
+</html>

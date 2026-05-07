@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Course Content</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-theme">
+
+<!-- Header -->
+<header class="top-header">
+
+  <div class="header-left">
+    <img src="images/logo.jpg" class="logo" alt="Smart English Academy Logo">
+    <h1>Smart English Academy</h1>
+  </div>
+
+  <div class="header-right">
+    <p>
+      Our mission is to provide interactive lessons, expert guidance to help
+      students improve their English skills.
+    </p>
+  </div>
+
+</header>
+
+<!-- Navigation -->
+<nav class="navbar">
+
+  <a href="index.html">Home</a>
+  <span>|</span>
+
+  <a href="course_content.html">Course Content</a>
+  <span>|</span>
+
+  <a href="about.html">About Us</a>
+  <span>|</span>
+
+  <a href="contact.html">Contact Us</a>
+  <span>|</span>
+
+  <a href="dashboard.html">Dashboard</a>
+
+</nav>
+
+<!-- Breadcrumbs -->
+<div class="breadcrumbs">
+  <a href="index.html">Home</a> > <span>Course Content</span>
+</div>
+
+<!-- Page Title -->
+<section class="course-title">
+
+  <h2>Course Content</h2>
+
+  <p>
+    Browse all available courses and select a level to start learning
+  </p>
+
+</section>
+
+<!-- Lessons Section -->
+<section class="course-lessons">
+
+  <!-- Lesson 1 -->
+  <div class="lesson-box">
+
+    <img src="images/less1.jpg" alt="Present Simple">
+
+    <h3>
+      <a href="lesson1_page1.html">Lesson 1: Present Simple</a>
+    </h3>
+
+    <p><strong>Category:</strong> Grammar</p>
+
+    <p><strong>Teacher:</strong> Mr. Ahmed</p>
+
+    <p>
+      Learn how to use present simple in daily conversations.
+    </p>
+
+  </div>
+
+  <!-- Lesson 2 -->
+  <div class="lesson-box">
+
+    <img src="images/less2.jpg" alt="Past Tense">
+
+    <h3>
+      <a href="lesson2_page1.html">Lesson 2: Past Tense</a>
+    </h3>
+
+    <p><strong>Category:</strong> Grammar</p>
+
+    <p><strong>Teacher:</strong> Ms. Sara</p>
+
+    <p>
+      Understand how to talk about past events correctly.
+    </p>
+
+  </div>
+
+  <!-- Lesson 3 -->
+  <div class="lesson-box">
+
+    <img src="images/less3.jpg" alt="Future Forms">
+
+    <h3>
+      <a href="lesson3_page1.html">Lesson 3: Future Forms</a>
+    </h3>
+
+    <p><strong>Category:</strong> Grammar</p>
+
+    <p><strong>Teacher:</strong> Mr. Khalid</p>
+
+    <p>
+      Learn how to express future plans and predictions.
+    </p>
+
+  </div>
+
+  <!-- Lesson 4 -->
+  <div class="lesson-box extra-lesson">
+
+    <img src="images/less4.jpg" alt="Vocabulary Building">
+
+    <h3>
+      <a href="lesson4_page1.html">Lesson 4: Vocabulary Building</a>
+    </h3>
+
+    <p><strong>Category:</strong> Vocabulary</p>
+
+    <p><strong>Teacher:</strong> Ms. Noor</p>
+
+    <p>
+      Expand your English vocabulary with useful words.
+    </p>
+
+  </div>
+
+  <!-- Lesson 5 -->
+  <div class="lesson-box extra-lesson">
+
+    <img src="images/less5.jpg" alt="Pronunciation Practice">
+
+    <h3>
+      <a href="lesson5_page1.html">Lesson 5: Pronunciation Practice</a>
+    </h3>
+
+    <p><strong>Category:</strong> Speaking</p>
+
+    <p><strong>Teacher:</strong> Mr. Ali</p>
+
+    <p>
+      Improve pronunciation and speaking clarity.
+    </p>
+
+  </div>
+
+  <!-- Lesson 6 -->
+  <div class="lesson-box extra-lesson">
+
+    <img src="images/less6.jpg" alt="Speaking Skills">
+
+    <h3>
+      <a href="lesson6_page1.html">Lesson 6: Speaking Skills</a>
+    </h3>
+
+    <p><strong>Category:</strong> Conversation</p>
+
+    <p><strong>Teacher:</strong> Ms. Laila</p>
+
+    <p>
+      Practice real-life conversations confidently.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- More Button -->
+<div class="more-container">
+  <button id="moreBtn">More</button>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+
+  <p>© <span class="year">2026</span> Smart English Academy</p>
+
+  <p>Email: <span class="email">info@englishacademy.com</span></p>
+
+  <p>Phone: 05XXXXXXXX</p>
+
+  <p>Instagram | Twitter | WhatsApp</p>
+
+</footer>
+
+<!-- JavaScript -->
+<script>
+  const moreBtn = document.getElementById("moreBtn");
+  const extraLessons = document.querySelectorAll(".extra-lesson");
+  let shown = false;
+
+  moreBtn.onclick = function () {
+    if (!shown) {
+      extraLessons.forEach(function (lesson) {
+        lesson.style.display = "block";
+      });
+      moreBtn.textContent = "Show Less";
+      shown = true;
+    } else {
+      extraLessons.forEach(function (lesson) {
+        lesson.style.display = "none";
+      });
+      moreBtn.textContent = "More";
+      shown = false;
+    }
+  };
+</script>
+
+</body>
+</html>

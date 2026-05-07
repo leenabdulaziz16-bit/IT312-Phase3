@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart English Academy - My Notes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <img src="images/logo.jpg" alt="Smart English Academy Logo" class="logo" />
+      <h1>Smart English Academy</h1>
+    </div>
+
+    <div class="header-right">
+      <p>
+        Our mission is to provide interactive lessons, expert
+        guidance to help students improve their English skills.
+      </p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <span>|</span>
+    <a href="course_content.html">Course Content</a>
+    <span>|</span>
+    <a href="about.html">About Us</a>
+    <span>|</span>
+    <a href="contact.html">Contact Us</a>
+    <span>|</span>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumbs">
+    <a href="dashboard.html">Dashboard</a> &gt; <span>My Notes</span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="notes-page">
+    <h2>My Notes</h2>
+
+    <!-- Notes List -->
+    <section class="notes-section">
+      <div class="notes-top-buttons">
+        <button id="deleteNotesBtn" class="small-btn">Delete</button>
+      </div>
+
+      <div class="notes-list" id="notesList">
+        <!-- Notes will load here -->
+      </div>
+    </section>
+
+    <!-- Add New Note -->
+    <h2 class="add-note-title">Add New Note</h2>
+
+    <section class="add-note-section">
+      <div class="add-note-content">
+        <img src="images/note img 2.jpg" alt="Add note image" class="add-note-image">
+
+        <div class="add-note-fields">
+          <textarea id="noteText" rows="8" placeholder="Write your note here......"></textarea>
+
+          <label for="prioritySelect">Priority:</label>
+          <select id="prioritySelect">
+            <option value="">Select priority</option>
+            <option value="1">Priority 1</option>
+            <option value="2">Priority 2</option>
+            <option value="3">Priority 3</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="add-note-buttons">
+        <button id="addNoteBtn" class="small-btn">Add</button>
+        <button id="saveNoteBtn" class="small-btn">Save</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; <span class="year">2026</span> Smart English Academy</p>
+    <p>Email:<span class="email"> info@englishacademy.com</span></p>
+    <p>Phone: 05XXXXXXXX</p>
+    <p>Instagram | Twitter | WhatsApp</p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" title="Back to top">↑</button>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // Back to Top
+    const backToTop = document.getElementById("backToTop");
+    window.onscroll = () => {
+      if (window.scrollY > 200) backToTop.classList.add("show");
+      else backToTop.classList.remove("show");
+    };
+    backToTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Notes Logic
+    const NOTES_KEY = "seaNotes";
+    const notesList = document.getElementById("notesList");
+    const deleteBtn = document.getElementById("deleteNotesBtn");
+    const addBtn = document.getElementById("addNoteBtn");
+    const saveBtn = document.getElementById("saveNoteBtn");
+    const noteText = document.getElementById("noteText");
+    const prioritySelect = document.getElementById("prioritySelect");
+
+    function loadNotes() {
+      const stored = localStorage.getItem(NOTES_KEY);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function saveNotes(notes) {
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+    }
+
+    function getPriorityClass(priority) {
+      if (priority == 1) return "note-priority-1";
+      if (priority == 2) return "note-priority-2";
+      return "note-priority-3";
+    }
+
+    function renderNotes() {
+      const notes = loadNotes();
+      notesList.innerHTML = "";
+notes.forEach(note => {
+        const card = document.createElement("div");
+        card.className = "note-card " + getPriorityClass(note.priority);
+        card.dataset.id = note.id;
+
+        card.innerHTML = `
+          <img src="images/note img 2.jpg" class="note-image">
+          <div class="note-text">
+            <h3>${note.title}</h3>
+            <p>${note.text}</p>
+          </div>
+          <div class="note-check">
+            <input type="checkbox" class="note-checkbox" value="${note.id}">
+          </div>
+        `;
+        notesList.appendChild(card);
+      });
+    }
+
+    renderNotes();
+
+    // Delete Notes
+    deleteBtn.onclick = () => {
+      const selected = document.querySelectorAll(".note-checkbox:checked");
+      if (selected.length === 0) {
+        alert("Please select at least one note");
+        return;
+      }
+
+      if (!confirm("Are you sure you want to delete selected notes?")) return;
+
+      let notes = loadNotes();
+      const ids = Array.from(selected).map(cb => parseInt(cb.value));
+
+      notes = notes.filter(note => !ids.includes(note.id));
+      saveNotes(notes);
+      renderNotes();
+    };
+
+    // Validate Note
+    function validateNote() {
+      if (noteText.value.trim().length < 30) {
+        alert("Note description is empty or too short (less than 30 characters).");
+        return false;
+      }
+      if (!prioritySelect.value) {
+        alert("Please select a priority.");
+        return false;
+      }
+      return true;
+    }
+
+    // Add Note (not saved)
+    addBtn.onclick = () => {
+      if (!validateNote()) return;
+
+      const notes = loadNotes();
+      const newNote = {
+        id: Date.now(),
+        title: "Note " + (notes.length + 1),
+        text: noteText.value.trim(),
+        priority: parseInt(prioritySelect.value)
+      };
+
+      notes.push(newNote);
+      renderNotes();
+    };
+
+    // Save Note (saved to localStorage)
+    saveBtn.onclick = () => {
+      if (!validateNote()) return;
+
+      const notes = loadNotes();
+      const newNote = {
+        id: Date.now(),
+        title: "Note " + (notes.length + 1),
+        text: noteText.value.trim(),
+        priority: parseInt(prioritySelect.value)
+      };
+
+      notes.push(newNote);
+      saveNotes(notes);
+      renderNotes();
+
+      noteText.value = "";
+      prioritySelect.value = "";
+    };
+  </script>
+
+</body>
+</html>

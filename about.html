@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart English Academy - About Us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <img src="images/logo.jpg" alt="Smart English Academy Logo" class="logo" />
+      <h1>Smart English Academy</h1>
+    </div>
+
+    <div class="header-right">
+      <p>
+        Our mission is to provide interactive lessons, expert
+        guidance to help students improve their English skills.
+      </p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <span>|</span>
+    <a href="course_content.html">Course Content</a>
+    <span>|</span>
+    <a href="about.html">About Us</a>
+    <span>|</span>
+    <a href="contact.html">Contact Us</a>
+    <span>|</span>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumbs">
+    <a href="index.html">Home</a> > About Us
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <div class="about-container">
+    <h2>About Us</h2>
+
+    <div class="sort-box">
+      <label for="sortSelect">Sort by:</label>
+      <select id="sortSelect">
+        <optgroup label="Names">
+          <option value="name-asc">A - Z</option>
+          <option value="name-desc">Z - A</option>
+        </optgroup>
+
+        <optgroup label="Years of Experience">
+          <option value="exp-asc">Low to High</option>
+          <option value="exp-desc">High to Low</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="teachers-box" id="teachersBox">
+
+      <div class="teacher-card" data-name="Ahmed" data-exp="10">
+        <img src="images/techer.jpg" alt="">
+        <h3>Mr. Ahmed</h3>
+        <p>Specialty: Present Simple & Future Forms</p>
+        <p class="year">Experience: 10 Years</p>
+        <p class="stars">★★★★★</p>
+      </div>
+
+      <div class="teacher-card" data-name="Sara" data-exp="6">
+        <img src="images/miss.jpg" alt="">
+        <h3>Ms. Sara</h3>
+        <p>Specialty: Past Tense</p>
+        <p class="year">Experience: 6 Years</p>
+        <p class="stars">★★★★☆</p>
+      </div>
+
+      <div class="teacher-card" data-name="Khalid" data-exp="5">
+        <img src="images/techer.jpg" alt="">
+        <h3>Mr. Khalid</h3>
+        <p>Specialty: Future Forms</p>
+        <p class="year">Experience: 5 Years</p>
+        <p class="stars">★★☆☆☆</p>
+      </div>
+
+      <div class="teacher-card" data-name="Noor" data-exp="3">
+        <img src="images/miss.jpg" alt="">
+        <h3>Mr. Noor</h3>
+        <p>Specialty: Vocabulary Building</p>
+        <p class="year">Experience: 3 Years</p>
+        <p class="stars">★★★☆☆</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; <span class="year">2026</span> Smart English Academy</p>
+    <p>Email:<span class="email"> info@englishacademy.com</span></p>
+    <p>Phone: 05XXXXXXXX</p>
+    <p>Instagram | Twitter | WhatsApp</p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" title="Back to top">↑</button>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // ========== BACK TO TOP ==========
+    const backToTop = document.getElementById("backToTop");
+
+    window.onscroll = () => {
+      if (window.scrollY > 200) {
+        backToTop.classList.add("show");
+      } else {
+        backToTop.classList.remove("show");
+      }
+    };
+
+    backToTop.onclick = () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // ========== ABOUT US SORTING + RANDOM ORDER ==========
+    const teachersBox = document.getElementById("teachersBox");
+    const sortSelect = document.getElementById("sortSelect");
+
+    let cards = Array.from(teachersBox.children);
+
+    // ترتيب عشوائي عند تحميل الصفحة
+    function shuffleCards() {
+      cards.sort(() => Math.random() - 0.5);
+      teachersBox.innerHTML = "";
+      cards.forEach(card => teachersBox.appendChild(card));
+    }
+shuffleCards();
+
+    // ترتيب حسب الاختيار
+    sortSelect.onchange = () => {
+      let sorted = [...cards];
+      let value = sortSelect.value;
+
+      if (value === "name-asc") {
+        sorted.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
+      }
+      else if (value === "name-desc") {
+        sorted.sort((a, b) => b.dataset.name.localeCompare(a.dataset.name));
+      }
+      else if (value === "exp-asc") {
+        sorted.sort((a, b) => parseInt(a.dataset.exp) - parseInt(b.dataset.exp));
+      }
+      else if (value === "exp-desc") {
+        sorted.sort((a, b) => parseInt(b.dataset.exp) - parseInt(a.dataset.exp));
+      }
+
+      teachersBox.innerHTML = "";
+      sorted.forEach(card => teachersBox.appendChild(card));
+    };
+  </script>
+
+</body>
+</html>

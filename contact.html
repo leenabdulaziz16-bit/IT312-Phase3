@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart English Academy - Contact Us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <img src="images/logo.jpg" alt="Smart English Academy Logo" class="logo" />
+      <h1>Smart English Academy</h1>
+    </div>
+
+    <div class="header-right">
+      <p>
+        Our mission is to provide interactive lessons, expert
+        guidance to help students improve their English skills.
+      </p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <span>|</span>
+    <a href="course_content.html">Course Content</a>
+    <span>|</span>
+    <a href="about.html">About Us</a>
+    <span>|</span>
+    <a href="contact.html">Contact Us</a>
+    <span>|</span>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumbs">
+    <a href="index.html">Home</a> > Contact Us
+  </div>
+
+  <!-- CONTACT FORM -->
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm" class="contact-form">
+      <label for="contactName">Name:</label>
+      <input type="text" id="contactName">
+
+      <label for="contactEmail">Email:</label>
+      <input type="email" id="contactEmail">
+
+      <label for="contactMessage">Message:</label>
+      <textarea id="contactMessage" rows="5"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; <span class="year">2026</span> Smart English Academy</p>
+    <p>Email:<span class="email"> info@englishacademy.com</span></p>
+    <p>Phone: 05XXXXXXXX</p>
+    <p>Instagram | Twitter | WhatsApp</p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" title="Back to top">↑</button>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // Back to Top
+    const backToTop = document.getElementById("backToTop");
+    window.onscroll = () => {
+      if (window.scrollY > 200) backToTop.classList.add("show");
+      else backToTop.classList.remove("show");
+    };
+    backToTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Contact Form Validation
+    const form = document.getElementById("contactForm");
+    const nameInput = document.getElementById("contactName");
+    const emailInput = document.getElementById("contactEmail");
+    const messageInput = document.getElementById("contactMessage");
+
+    form.onsubmit = function(e) {
+      e.preventDefault();
+
+      // Remove old errors
+      nameInput.classList.remove("error");
+      emailInput.classList.remove("error");
+      messageInput.classList.remove("error");
+
+      let valid = true;
+      const nameValue = nameInput.value.trim();
+      const emailValue = emailInput.value.trim();
+      const messageValue = messageInput.value.trim();
+
+      // Empty fields
+      if (!nameValue) {
+        nameInput.classList.add("error");
+        valid = false;
+      }
+      if (!emailValue) {
+        emailInput.classList.add("error");
+        valid = false;
+      }
+      if (!messageValue) {
+        messageInput.classList.add("error");
+        valid = false;
+      }
+
+      if (!valid) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      // Name cannot start with number
+      if (/^\d/.test(nameValue)) {
+        nameInput.classList.add("error");
+        alert("Name cannot start with a number.");
+        return;
+      }
+
+      // Full name (at least 2 words)
+      if (nameValue.split(" ").length < 2) {
+        nameInput.classList.add("error");
+        alert("Please enter your full name (FirstName LastName).");
+        return;
+      }
+
+      // Email validation
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailValue)) {
+        emailInput.classList.add("error");
+        alert("Please enter a valid email address.");
+        return;
+      }
+// Success
+      alert("Thank you, " + nameValue + "! Your message has been sent.");
+
+      // Clear form
+      nameInput.value = "";
+      emailInput.value = "";
+      messageInput.value = "";
+    };
+  </script>
+
+</body>
+</html>

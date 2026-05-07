@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <title>Smart English Academy - Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="light-theme">
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <img src="images/logo.jpg" alt="Smart English Academy Logo" class="logo" />
+      <h1>Smart English Academy</h1>
+    </div>
+
+    <div class="header-right">
+      <p>
+        Our mission is to provide interactive lessons, expert
+        guidance to help students improve their English skills.
+      </p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <span>|</span>
+    <a href="course_content.html">Course Content</a>
+    <span>|</span>
+    <a href="about.html">About Us</a>
+    <span>|</span>
+    <a href="contact.html">Contact Us</a>
+    <span>|</span>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <!-- Theme Buttons -->
+  <div class="theme-buttons">
+    <button onclick="setTheme('light-theme')">Light Theme</button>
+    <button onclick="setTheme('dark-theme')">Dark Theme</button>
+  </div>
+
+  <!-- Breadcrumbs 
+  <div class="breadcrumbs">
+    <a href="index.html">Home</a> &gt; <span>Homepage</span>
+  </div> -->
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <h2>Learn English With Confidence</h2>
+      <p>
+        Interactive Lessons and Expert Teachers to help you improve your English skills.
+      </p>
+      <a href="course_content.html" class="hero-btn">Explore Courses</a>
+    </div>
+  </section>
+
+  <!-- Lessons Section -->
+  <section class="home-lessons">
+    <div class="lesson-card">
+      <img src="images/gr.jpg" alt="Grammar Basics" />
+      <h3>Grammar Basics</h3>
+      <p>
+        Learn the fundamentals of English grammar including tenses,
+        sentence structure, and common rules.
+      </p>
+
+      <div class="lesson-info">
+        <p><strong>Category:</strong> Grammar</p>
+        <p><strong>Teacher:</strong> Mr. Ahmed</p>
+        <p><strong>Level:</strong> Beginner</p>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <img src="images/sp.jpg" alt="Speaking Skills" />
+      <h3>Speaking Skills</h3>
+      <p>
+        Develop your confidence in speaking English through practical
+        conversations and pronunciation exercises.
+      </p>
+
+      <div class="lesson-info">
+        <p><strong>Category:</strong> Conversation</p>
+        <p><strong>Teacher:</strong> Ms. Laila</p>
+        <p><strong>Level:</strong> Intermediate</p>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <img src="images/voc.jpg" alt="Vocabulary Builder" />
+      <h3>Vocabulary Builder</h3>
+      <p>
+        Expand your English vocabulary with useful words and
+        expressions for daily communication.
+      </p>
+
+      <div class="lesson-info">
+        <p><strong>Category:</strong> Vocabulary</p>
+        <p><strong>Teacher:</strong> Ms. Noor</p>
+        <p><strong>Level:</strong> Beginner</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="reviews-section">
+    <h2>Student Reviews</h2>
+
+    <div class="reviews-container">
+      <div class="review-box">
+        <p class="stars">★★★★★</p>
+        <p>"Very clear and easy lessons!"</p>
+        <p><strong>Teacher:</strong> Mr. Noor</p>
+        <p><strong>Student:</strong> Ahmed</p>
+      </div>
+
+      <div class="review-box">
+        <p class="stars">★★★★★</p>
+        <p>"Friendly teacher and helpful practice."</p>
+        <p><strong>Teacher:</strong> Ms. Laila</p>
+        <p><strong>Student:</strong> Sara</p>
+      </div>
+
+      <div class="review-box">
+        <p class="stars">★★★★★</p>
+        <p>"I improved my speaking skills quickly."</p>
+        <p><strong>Teacher:</strong> Mr. Ahmeed</p>
+        <p><strong>Student:</strong> Khalid</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; <span class="year">2026</span> Smart English Academy</p>
+    <p>Email:<span class="email"> info@englishacademy.com</span></p>
+    <p>Phone: 05XXXXXXXX</p>
+    <p>Instagram | Twitter | WhatsApp</p>
+    <p>Time: <span id="clock"></span></p>
+  </footer>
+
+  <!-- Back To Top -->
+  <button id="backToTopBtn" title="Go to top">Top</button>
+
+  <!-- JavaScript -->
+  <script>
+    function setTheme(themeName) {
+      document.body.className = themeName;
+    }
+
+    const backToTopBtn = document.getElementById("backToTopBtn");
+
+    window.onscroll = function () {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        backToTopBtn.style.display = "block";
+      } else {
+        backToTopBtn.style.display = "none";
+      }
+    };
+
+    backToTopBtn.onclick = function () {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    };
+
+    function updateClock() {
+      const now = new Date();
+      const timeString = now.toLocaleTimeString();
+      document.getElementById("clock").textContent = timeString;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+</body>
+</html>

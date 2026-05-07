@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart English Academy - Teacher Evaluation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ملف CSS الخارجي -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- CSS الخاص بالتلوين فقط -->
+  <style>
+    .error {
+      border: 2px solid red !important;
+      background-color: #ffe6e6 !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <img src="images/logo.jpg" alt="Smart English Academy Logo" class="logo" />
+      <h1>Smart English Academy</h1>
+    </div>
+
+    <div class="header-right">
+      <p>
+        Our mission is to provide interactive lessons, expert
+        guidance to help students improve their English skills.
+      </p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <span>|</span>
+    <a href="course_content.html">Course Content</a>
+    <span>|</span>
+    <a href="about.html">About Us</a>
+    <span>|</span>
+    <a href="contact.html">Contact Us</a>
+    <span>|</span>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumbs">
+    <a href="dashboard.html">Dashboard</a> > <span>Teacher Evaluation</span>
+  </div>
+
+  <!-- Evaluation Page -->
+  <main class="evaluation-page">
+    <h2>Evaluate Teacher</h2>
+
+    <section class="evaluation-box">
+      <form id="evaluationForm">
+
+        <label for="teacher-name">Teacher Name</label>
+        <select id="teacher-name">
+          <option value="">Select</option>
+          <option value="Sarah Ahmed">Sarah Ahmed</option>
+          <option value="Lina Mohammed">Lina Mohammed</option>
+          <option value="Noor Ali">Noor Ali</option>
+          <option value="Raghad Salem">Raghad Salem</option>
+        </select>
+
+        <label>Rating</label>
+        <div class="star-rating" id="ratingBox">
+          <input type="radio" id="star5" name="rating" value="5">
+          <label for="star5">&#9733;</label>
+
+          <input type="radio" id="star4" name="rating" value="4">
+          <label for="star4">&#9733;</label>
+
+          <input type="radio" id="star3" name="rating" value="3">
+          <label for="star3">&#9733;</label>
+
+          <input type="radio" id="star2" name="rating" value="2">
+          <label for="star2">&#9733;</label>
+
+          <input type="radio" id="star1" name="rating" value="1">
+          <label for="star1">&#9733;</label>
+        </div>
+
+        <label for="feedback">Feedback</label>
+        <textarea id="feedback" placeholder="Write here....."></textarea>
+
+        <input type="submit" value="Submit" class="submit-btn">
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; <span class="year">2026</span> Smart English Academy</p>
+    <p>Email:<span class="email"> info@englishacademy.com</span></p>
+    <p>Phone: 05XXXXXXXX</p>
+    <p>Instagram | Twitter | WhatsApp</p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" title="Back to top">↑</button>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // Back to Top
+    const backToTop = document.getElementById("backToTop");
+    window.onscroll = () => {
+      if (window.scrollY > 200) backToTop.classList.add("show");
+      else backToTop.classList.remove("show");
+    };
+    backToTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Evaluation Logic
+    const form = document.getElementById("evaluationForm");
+    const teacherSelect = document.getElementById("teacher-name");
+    const feedbackArea = document.getElementById("feedback");
+    const ratingBox = document.getElementById("ratingBox");
+
+    form.onsubmit = function (e) {
+      e.preventDefault();
+
+      // إزالة التلوين القديم
+      teacherSelect.classList.remove("error");
+      feedbackArea.classList.remove("error");
+      ratingBox.classList.remove("error");
+
+      const rating = document.querySelector("input[name='rating']:checked");
+let valid = true;
+
+      // التحقق من اختيار المعلم
+      if (teacherSelect.value === "") {
+        teacherSelect.classList.add("error");
+        valid = false;
+      }
+
+      // التحقق من اختيار التقييم
+      if (!rating) {
+        ratingBox.classList.add("error");
+        valid = false;
+      }
+
+      // التحقق من كتابة feedback
+      if (feedbackArea.value.trim() === "") {
+        feedbackArea.classList.add("error");
+        valid = false;
+      }
+
+      // تسجيل الأخطاء في الـ Console للمساعدة في التصحيح
+      console.log("Teacher Selected:", teacherSelect.value);
+      console.log("Rating:", rating ? rating.value : "No rating selected");
+      console.log("Feedback:", feedbackArea.value.trim());
+
+      if (!valid) {
+        alert("Please fill all required fields.");
+        return;
+      }
+
+      // رسالة حسب التقييم
+      const ratingValue = parseInt(rating.value);
+      if (ratingValue >= 4) {
+        alert("Thank you for your positive feedback!");
+      } else {
+        alert("Thank you for your feedback, we are sorry for any inconvenience.");
+      }
+
+      // تحويل للداشبورد
+      window.location.href = "dashboard.html";
+    };
+  </script>
+
+</body>
+</html>
